@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gearoo: Vida Bulmacası</title>
+<meta name="description" content="Gearoo: vidaları sök, renkleri ayır, sevimli oyuncakları ve figürleri topla. Google Play'de ücretsiz.">
+<meta property="og:title" content="Gearoo: Vida Bulmacası">
+<meta property="og:description" content="Vidaları sök, eşyaları tamamla, koleksiyonunu büyüt.">
+<meta property="og:image" content="https://gearoogames.github.io/img/icon-192.png">
+<link rel="icon" type="image/png" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown-900: #2E1607;
+    --brown-800: #3B1F0B;
+    --brown-700: #4A2A10;
+    --brown-500: #7A4A22;
+    --orange: #F39A1E;
+    --orange-deep: #E06F1B;
+    --gold: #FFC83D;
+    --cream: #FFF4DC;
+    --cream-2: #FBE7C2;
+    --ink: #2B1A0E;
+    --muted: #7A6553;
+    --white: #FFFFFF;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: "Baloo 2", "Nunito", sans-serif; line-height: 1.1; margin: 0; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+
+  /* Üst bar */
+  .top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(46, 22, 7, 0.92);
+    backdrop-filter: blur(8px);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .top img.logo { height: 34px; width: auto; }
+  .lang { display: flex; gap: 4px; background: rgba(255,255,255,.1); padding: 4px; border-radius: 999px; }
+  .lang button {
+    font: 700 14px "Nunito", sans-serif; color: var(--cream);
+    background: transparent; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--orange); color: var(--brown-900); }
+
+  /* Giriş bölümü */
+  .hero {
+    color: var(--cream);
+    background:
+      radial-gradient(1200px 500px at 85% 10%, rgba(255,200,61,.28), transparent 60%),
+      radial-gradient(900px 600px at 0% 100%, rgba(224,111,27,.35), transparent 60%),
+      linear-gradient(160deg, var(--brown-700), var(--brown-900));
+    overflow: hidden;
+  }
+  .hero .wrap {
+    display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 24px;
+    padding: 56px 0 0;
+  }
+  .hero .eyebrow {
+    display: inline-block; font-weight: 700; font-size: 14px; letter-spacing: .04em;
+    color: var(--brown-900); background: var(--gold); padding: 4px 12px; border-radius: 999px;
+  }
+  .hero h1 { font-size: clamp(40px, 6.2vw, 72px); font-weight: 800; margin: 16px 0 12px; color: var(--white); }
+  .hero h1 span { color: var(--gold); }
+  .hero p.lead { font-size: clamp(17px, 2vw, 20px); max-width: 34ch; color: var(--cream-2); margin: 0 0 28px; }
+  .play-badge { display: inline-block; }
+  .play-badge img { height: 74px; width: auto; margin-left: -10px; }
+  .hero .note { font-size: 14px; color: rgba(255,244,220,.7); margin-top: 8px; }
+  .hero .mascot { align-self: end; justify-self: center; }
+  .hero .mascot img { height: min(460px, 60vw); width: auto; filter: drop-shadow(0 18px 30px rgba(0,0,0,.35)); }
+
+  /* Ekran görüntüleri */
+  .shots { padding: 72px 0 40px; }
+  .section-title { text-align: center; font-size: clamp(30px, 4vw, 42px); color: var(--brown-700); }
+  .section-sub { text-align: center; color: var(--muted); margin: 8px auto 36px; max-width: 52ch; }
+  .shot-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  }
+  .shot-row img {
+    width: 100%; height: auto; aspect-ratio: 9 / 16;
+    border-radius: var(--radius); box-shadow: 0 14px 30px rgba(74,42,16,.22);
+    background: var(--cream-2);
+  }
+
+  /* Özellikler */
+  .features { padding: 40px 0 72px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card {
+    background: var(--white); border-radius: var(--radius); padding: 24px;
+    border: 2px solid var(--cream-2); box-shadow: 0 6px 0 var(--cream-2);
+  }
+  .card .ico {
+    width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+    background: var(--orange); color: var(--white); font-size: 24px; margin-bottom: 14px;
+  }
+  .card h3 { font-size: 22px; color: var(--brown-700); margin-bottom: 6px; }
+  .card p { margin: 0; color: var(--muted); }
+
+  /* Kapanış çağrısı */
+  .cta { padding: 0 0 72px; }
+  .cta .box {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+    border-radius: 28px; padding: 28px 32px; color: var(--white);
+  }
+  .cta h2 { font-size: clamp(26px, 3.4vw, 36px); }
+  .cta p { margin: 6px 0 0; color: rgba(255,255,255,.9); }
+
+  /* Alt bilgi */
+  footer { background: var(--brown-900); color: var(--cream-2); padding: 32px 0; font-size: 15px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
+  footer a:hover, footer a:focus-visible { text-decoration: underline; }
+  footer small { color: rgba(251,231,194,.6); }
+
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; padding-top: 40px; }
+    .hero p.lead { margin-inline: auto; }
+    .play-badge img { margin: 0 auto; }
+    .shot-row { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .cta .box { flex-direction: column; text-align: center; }
+    footer .wrap { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img class="logo" src="img/logo.webp" alt="Gearoo" width="165" height="34">
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-set-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow" data-i18n="eyebrow">Ücretsiz bulmaca oyunu</span>
+        <h1 data-i18n-html="title">Sök. Ayır. <span>Topla.</span></h1>
+        <p class="lead" data-i18n="lead">Vidaları renklerine göre kutulara sök, oyuncakları parça parça tamamla ve koleksiyonunu büyüt.</p>
+        <a class="play-badge" id="play-link" href="https://play.google.com/store/apps/details?id=com.hakankose.gearoo&amp;hl=tr" target="_blank" rel="noopener">
+          <img id="play-badge-img" src="https://play.google.com/intl/en_us/badges/static/images/badges/tr_badge_web_generic.png" alt="Google Play'den alın" width="250" height="74">
+        </a>
+        <div class="note" data-i18n="note">Android telefon ve tabletler için</div>
+      </div>
+      <div class="mascot">
+        <img src="img/maskot.webp" alt="" width="282" height="500">
+      </div>
+    </div>
+  </section>
+
+  <section class="shots">
+    <div class="wrap">
+      <h2 class="section-title" data-i18n="shotsTitle">Oyundan kareler</h2>
+      <p class="section-sub" data-i18n="shotsSub">Her bölüm, sökülmeyi bekleyen küçük bir oyuncak.</p>
+      <div class="shot-row">
+        <img data-shot="1" src="img/tr1.webp" alt="" width="540" height="960" loading="lazy">
+        <img data-shot="2" src="img/tr2.webp" alt="" width="540" height="960" loading="lazy">
+        <img data-shot="3" src="img/tr3.webp" alt="" width="540" height="960" loading="lazy">
+        <img data-shot="4" src="img/tr4.webp" alt="" width="540" height="960" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="wrap">
+      <h2 class="section-title" data-i18n="featTitle">Neden Gearoo?</h2>
+      <p class="section-sub" data-i18n="featSub">Kısa molalar için tek parmakla oynanan, sakin ama düşündüren bir bulmaca.</p>
+      <div class="grid">
+        <div class="card"><div class="ico" aria-hidden="true">🧸</div><h3 data-i18n="f1t">130'dan fazla eşya</h3><p data-i18n="f1p">33 tematik sette oyuncaklar. Her bölüm rafına yeni bir eşya ekler.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🏆</div><h3 data-i18n="f2t">Figür koleksiyonu</h3><p data-i18n="f2p">Parçaları topla, her biri kendi hikâyesi olan sevimli figürleri tamamla.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🔩</div><h3 data-i18n="f3t">Sürprizli vidalar</h3><p data-i18n="f3p">Paslı, buzlu, kilitli, zincirli, gökkuşağı ve altın vidalar. Her biri farklı bir taktik ister.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🛠️</div><h3 data-i18n="f4t">Yardımcı aletler</h3><p data-i18n="f4p">Matkap, mıknatıs ve çekiçle zor anlarda bir hamle öne geç.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🌍</div><h3 data-i18n="f5t">10 dilde</h3><p data-i18n="f5p">Türkçe, İngilizce ve 8 dil daha. Dünyanın her yerinde aynı keyif.</p></div>
+        <div class="card"><div class="ico" aria-hidden="true">🎁</div><h3 data-i18n="f6t">Zorunlu reklam yok</h3><p data-i18n="f6p">Reklamlar yalnızca sen istersen, ek yardım karşılığında açılır.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="box">
+        <div>
+          <h2 data-i18n="ctaTitle">Hadi ilk vidayı sök!</h2>
+          <p data-i18n="ctaText">Gearoo, Google Play'de ücretsiz.</p>
+        </div>
+        <a class="play-badge" id="play-link-2" href="https://play.google.com/store/apps/details?id=com.hakankose.gearoo&amp;hl=tr" target="_blank" rel="noopener">
+          <img id="play-badge-img-2" src="https://play.google.com/intl/en_us/badges/static/images/badges/tr_badge_web_generic.png" alt="Google Play'den alın" width="250" height="74">
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="https://gearoogames.github.io/gearoo-privacy/" data-i18n="privacy">Gizlilik politikası</a>
+      <a href="mailto:gearoogames@gmail.com">gearoogames@gmail.com</a>
+    </nav>
+    <small>© 2026 Gearoo Games</small>
+  </div>
+</footer>
+
+<script>
+  // Metinler: Türkçe ve İngilizce. Dil seçimi tarayıcı diline göre başlar, düğmeyle değişir.
+  var T = {
+    tr: {
+      eyebrow: "Ücretsiz bulmaca oyunu",
+      title: "Sök. Ayır. <span>Topla.</span>",
+      lead: "Vidaları renklerine göre kutulara sök, oyuncakları parça parça tamamla ve koleksiyonunu büyüt.",
+      note: "Android telefon ve tabletler için",
+      shotsTitle: "Oyundan kareler",
+      shotsSub: "Her bölüm, sökülmeyi bekleyen küçük bir oyuncak.",
+      featTitle: "Neden Gearoo?",
+      featSub: "Kısa molalar için tek parmakla oynanan, sakin ama düşündüren bir bulmaca.",
+      f1t: "130'dan fazla eşya", f1p: "33 tematik sette oyuncaklar. Her bölüm rafına yeni bir eşya ekler.",
+      f2t: "Figür koleksiyonu", f2p: "Parçaları topla, her biri kendi hikâyesi olan sevimli figürleri tamamla.",
+      f3t: "Sürprizli vidalar", f3p: "Paslı, buzlu, kilitli, zincirli, gökkuşağı ve altın vidalar. Her biri farklı bir taktik ister.",
+      f4t: "Yardımcı aletler", f4p: "Matkap, mıknatıs ve çekiçle zor anlarda bir hamle öne geç.",
+      f5t: "10 dilde", f5p: "Türkçe, İngilizce ve 8 dil daha. Dünyanın her yerinde aynı keyif.",
+      f6t: "Zorunlu reklam yok", f6p: "Reklamlar yalnızca sen istersen, ek yardım karşılığında açılır.",
+      ctaTitle: "Hadi ilk vidayı sök!",
+      ctaText: "Gearoo, Google Play'de ücretsiz.",
+      privacy: "Gizlilik politikası",
+      badgeAlt: "Google Play'den alın",
+      docTitle: "Gearoo: Vida Bulmacası"
+    },
+    en: {
+      eyebrow: "Free puzzle game",
+      title: "Unscrew. Sort. <span>Collect.</span>",
+      lead: "Send every screw to the box of its color, take cute toys apart piece by piece and grow your collection.",
+      note: "For Android phones and tablets",
+      shotsTitle: "A look inside",
+      shotsSub: "Every level is a little toy waiting to be taken apart.",
+      featTitle: "Why Gearoo?",
+      featSub: "A calm but clever one-finger puzzle, made for short breaks.",
+      f1t: "130+ toys", f1p: "Toys across 33 themed sets. Every level adds a new one to your shelf.",
+      f2t: "Figure collection", f2p: "Collect parts and complete charming figures, each with its own little story.",
+      f3t: "Screws with a twist", f3p: "Rusty, frozen, locked, chained, rainbow and gold screws. Each one calls for a different move.",
+      f4t: "Handy tools", f4p: "Drill, magnet and hammer help you out of a tight spot.",
+      f5t: "10 languages", f5p: "English, Turkish and 8 more. The same fun everywhere.",
+      f6t: "No forced ads", f6p: "Ads only play when you choose to watch one for extra help.",
+      ctaTitle: "Ready for your first screw?",
+      ctaText: "Gearoo is free on Google Play.",
+      privacy: "Privacy policy",
+      badgeAlt: "Get it on Google Play",
+      docTitle: "Gearoo: Screw Puzzle Toys"
+    }
+  };
+
+  function setLang(lang) {
+    if (!T[lang]) lang = "tr";
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.title = t.docTitle;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t[el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) { el.innerHTML = t[el.dataset.i18nHtml]; });
+    document.querySelectorAll("[data-shot]").forEach(function (el) { el.src = "img/" + lang + el.dataset.shot + ".webp"; });
+    var badge = "https://play.google.com/intl/en_us/badges/static/images/badges/" + lang + "_badge_web_generic.png";
+    var link = "https://play.google.com/store/apps/details?id=com.hakankose.gearoo&hl=" + lang;
+    ["", "-2"].forEach(function (s) {
+      var img = document.getElementById("play-badge-img" + s);
+      img.src = badge; img.alt = t.badgeAlt;
+      document.getElementById("play-link" + s).href = link;
+    });
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.setLang === lang ? "true" : "false");
+    });
+    try { localStorage.setItem("gearoo-lang", lang); } catch (e) {}
+  }
+
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.dataset.setLang); });
+  });
+
+  var start = "tr";
+  try {
+    var saved = localStorage.getItem("gearoo-lang");
+    if (saved) start = saved;
+    else if (!/^tr\b/i.test(navigator.language || "")) start = "en";
+  } catch (e) {
+    if (!/^tr\b/i.test(navigator.language || "")) start = "en";
+  }
+  setLang(start);
+</script>
+</body>
+</html>
